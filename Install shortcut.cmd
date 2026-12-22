@@ -1,0 +1,5 @@
+@echo off
+setlocal
+set "DV_HOME=%~dp0"
+powershell.exe -NoProfile -Command "$game = Join-Path $env:DV_HOME 'Dolce Vita.html'; if (!(Test-Path -LiteralPath $game)) { $game = Join-Path $env:DV_HOME 'dist\Dolce Vita.html' }; if (!(Test-Path -LiteralPath $game)) { throw 'Place this installer next to Dolce Vita.html' }; $app = 'chrome.exe','msedge.exe','brave.exe','chromium.exe' | ForEach-Object { (Get-Item -LiteralPath ('HKCU:\Software\Microsoft\Windows\CurrentVersion\App Paths\'+$_),('HKLM:\Software\Microsoft\Windows\CurrentVersion\App Paths\'+$_) -ErrorAction SilentlyContinue) | ForEach-Object { $_.GetValue('') } } | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -First 1; $link = (New-Object -ComObject WScript.Shell).CreateShortcut([IO.Path]::Combine([Environment]::GetFolderPath('DesktopDirectory'),'Dolce Vita.lnk')); if ($app) { $link.TargetPath = $app; $link.Arguments = [char]34 + $game + [char]34 } else { $link.TargetPath = $game }; $link.Save()"
+if errorlevel 1 pause
