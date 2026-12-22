@@ -17,3 +17,9 @@ The study used #F7F8F3, white, #252525 and terracotta #D64B24 / #AF391C. This ed
 ## Sources
 
 The unaltered portrait sheet, kitchen and stage JPEGs come from the supplied study (pages 1, 4 and 5). The Florence triptych was generated for this project, with the kitchen as a palette and brushwork reference. Portraits and scenes use CSS windows. The supplied PDF stays outside version control. Keep these assets within personal sharing unless distribution rights are cleared.
+
+## v0.2 • A life of your own
+
+The simulation uses its own illustrated world. The Naples bay, arcades of Bologna and Turin waterfront are three original generated panoramas in assets/cities.webp. Each has its own vertical crop. The identity sheet in assets/generations.webp has four people and four age windows. Rows change at 16, 38 and 66. These paintings were generated specifically for this game from new scene descriptions. The study JPEGs are confined to the original Costa campaign.
+
+Place the date and location at opposite corners of the painting. Keep household accounts in the margin, visible when shopping or studying. Use consistent currency signs, muted ink for recurring obligations and a single warm accent for the next action. Communicate hidden conditions through observations. Reserve progress indicators for known requirements such as credits and professional experience.

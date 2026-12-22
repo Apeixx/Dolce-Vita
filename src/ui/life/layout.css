@@ -1,0 +1,730 @@
+.sim {
+  --muted: #b9b1a6;
+  --sage: #a7c4aa;
+  --gold: #deb47d;
+}
+.sim .wrap {
+  width: min(93%, 1250px);
+}
+.sim nav {
+  margin: 0;
+  gap: clamp(11px, 1.75vw, 26px);
+}
+.sim nav button {
+  font-size: 14px;
+  gap: 7px;
+}
+.sim .tool {
+  color: #e5d7ca;
+}
+.sim .brand {
+  font-size: 29px;
+}
+.sim .brand svg {
+  width: 38px;
+}
+.sim main.wrap {
+  gap: 24px;
+  margin-top: 24px;
+  grid-template-columns: 292px minmax(0, 1fr);
+}
+.sim main.entry {
+  display: block;
+  max-width: 1060px;
+  margin: 26px auto 36px;
+}
+.panorama {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4.45;
+  background: url(../../../assets/cities.webp) center top/100% 306% no-repeat;
+}
+.panorama.coast1 {
+  background-position: center 50%;
+  background-size: 100% 309%;
+}
+.panorama.coast2 {
+  background-position: center bottom;
+  background-size: 100% 344%;
+}
+.opening .panorama {
+  aspect-ratio: 5.25;
+  background-size: cover;
+}
+.opening .coast0 {
+  background-position: center 5%;
+}
+.opening .coast1 {
+  background-position: center 51%;
+}
+.opening .coast2 {
+  background-position: center 98%;
+}
+.panorama .place {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  color: white;
+  padding: 30px 22px 16px 80px;
+  font-size: 14px;
+  font-weight: 600;
+  text-shadow: 1px 1px 3px #161616;
+  background: radial-gradient(ellipse at right bottom, #141516df, transparent 72%);
+}
+.startGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 40px;
+  padding: 32px 42px 38px;
+}
+.startGrid > div + div {
+  padding-left: 36px;
+  border-left: 1px solid var(--line);
+}
+.startGrid h1 {
+  margin-top: 0;
+}
+.startGrid h3 {
+  margin-bottom: 14px;
+  font-size: 23px;
+}
+.startGrid h3 svg,
+.sim .link,
+.sim .symbol {
+  color: var(--peach);
+}
+.startGrid h4,
+.sim label {
+  font-size: 13px;
+  color: #dbd0c6;
+  font-weight: 600;
+  display: block;
+  margin: 16px 0 8px;
+}
+.sim input {
+  background: #181818;
+  color: var(--ink);
+  border: 1px solid #554d45;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 450;
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 10px 13px;
+}
+.sim input:focus {
+  outline: 1px solid var(--peach);
+}
+.faces,
+.segments {
+  display: flex;
+  gap: 10px;
+}
+.segments .pick {
+  flex: 1;
+  background: #2a2927;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 11px 6px;
+  border: 1px solid #47423e;
+  border-radius: 9px;
+}
+.faces {
+  margin: 22px 0 10px;
+  justify-content: space-between;
+}
+.faces .pick {
+  flex-direction: column;
+  padding: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.personArt {
+  flex: none;
+  display: inline-block;
+  width: 72px;
+  aspect-ratio: 1;
+  background: url(../../../assets/generations.webp) calc(var(--x) * 100% / 3)
+    calc(var(--y) * 100% / 3) / 400% 400%;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px #211e1c,
+    0 0 0 4px #826a54;
+}
+.faces .personArt {
+  width: clamp(60px, 6.35vw, 79px);
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 0 0 4px #62574e;
+}
+.faces [aria-pressed='true'] .personArt,
+.faces .pick:hover .personArt {
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 0 0 5px var(--peach);
+}
+.faces [aria-pressed='true'] {
+  color: var(--peach);
+}
+.offers {
+  margin-bottom: 24px;
+  display: grid;
+  gap: 8px;
+}
+.offers .pick {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 15px;
+  text-align: left;
+  background: #2a2927;
+}
+.offers .pick svg {
+  grid-column: 2;
+  grid-row: 1/3;
+  color: var(--muted);
+}
+.sim .hint,
+dialog .hint {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted, #c4bbb5);
+  margin-top: 6px;
+}
+.offers .pick .hint {
+  margin: 0;
+}
+.offers .pick[aria-pressed='true'],
+.segments .pick[aria-pressed='true'],
+.sim .pick:hover:not(.faces button) {
+  border-color: #c7805d;
+  color: var(--peach);
+  background: #382d28;
+}
+.offers .pick[aria-pressed='true'] svg {
+  color: var(--peach);
+}
+.startGrid .actions {
+  margin-top: 18px;
+}
+.startGrid .primary {
+  flex: 1;
+}
+.bio {
+  padding: 22px;
+}
+.identity,
+.commands,
+.outlook > div,
+.sim .shortcuts,
+.sim .toolbar > div,
+.amount,
+.fast,
+.aim,
+.contact,
+.listing {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.identity {
+  gap: 16px;
+}
+.identity h2 {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.identity p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.identity .personArt {
+  width: 68px;
+}
+.sim .details,
+.sim .turn {
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+  margin-top: 20px;
+  display: grid;
+  gap: 13px;
+}
+.sim .line {
+  font-size: 14px;
+  gap: 12px;
+}
+.sim .line strong {
+  text-align: right;
+}
+.sim .line span {
+  gap: 7px;
+}
+.sim .details .line,
+.sim .details .line span {
+  font-size: 13px;
+}
+.sim .week {
+  margin-top: 17px;
+  padding-top: 17px;
+}
+.sim .week .link {
+  padding: 3px 0 3px 10px;
+}
+.study {
+  --tone: #9ebeea;
+}
+.exercise {
+  --tone: #98d5ac;
+}
+.create {
+  --tone: #eebb7c;
+}
+.friends {
+  --tone: #ee9694;
+}
+.sim .turn .primary {
+  width: 100%;
+  padding: 12px;
+  min-height: 42px;
+}
+.sim .fast {
+  justify-content: space-around;
+}
+.sim .fast .link {
+  font-size: 13px;
+  gap: 5px;
+}
+.sim .turn strong {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+}
+.slots {
+  display: inline-flex;
+  gap: 4px;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.slots i {
+  background: #52463a;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.slots i.lit {
+  background: var(--gold);
+}
+.sim .bio .primary:disabled {
+  background: #3c3633;
+  color: var(--muted);
+  opacity: 1;
+}
+.sim .sheet {
+  padding: 24px 29px;
+}
+.sim .sheet > .row:first-child {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.sim h2,
+.sim .sheet > .row h2 {
+  color: var(--ink);
+}
+.sim article,
+.sim aside {
+  gap: 18px;
+}
+.sim .reading {
+  padding: 22px 29px 27px;
+}
+.sim .reading p {
+  max-width: none;
+}
+.sim .choice {
+  min-height: 50px;
+  padding: 11px 16px;
+}
+.sim .choice span:first-of-type {
+  flex: 1;
+}
+.sim .choice svg:last-child {
+  margin: 0;
+}
+.sim .choice .personArt {
+  width: 42px;
+  flex: none;
+}
+.sim .minus {
+  color: #e59f8c;
+  font-variant-numeric: tabular-nums;
+}
+.sim .plus,
+.sim .aim .reached {
+  color: var(--sage);
+}
+.sim .aim {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: #d6cbc0;
+  font-size: 14px;
+}
+.aim span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.aim svg {
+  color: var(--gold);
+}
+.sim .outlook,
+.sim .report {
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.sim .outlook p,
+.sim .report {
+  font-size: 14px;
+  color: var(--sub);
+}
+.sim .outlook svg {
+  color: var(--gold);
+}
+.sim .shortcuts {
+  gap: 24px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.sim .events {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 19px;
+}
+.sim .activity {
+  background: #292826;
+  border: 1px solid #403d39;
+  padding: 15px;
+  text-align: left;
+  align-items: flex-start;
+  justify-content: flex-start;
+  border-radius: 10px;
+  gap: 11px;
+}
+.sim .activity svg {
+  color: var(--peach);
+  margin-top: 2px;
+}
+.sim .activity small {
+  margin: 0 0 0 auto;
+  color: var(--gold);
+}
+.sim .activity:hover:enabled {
+  border-color: #ad755a;
+}
+.sim .activity p {
+  font-size: 13px;
+  line-height: 1.4;
+  margin-top: 3px;
+}
+.sim b {
+  font-weight: 600;
+}
+.sim .sheet .line {
+  margin-top: 10px;
+}
+.sim .toolbar {
+  padding: 0 3px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.sim .listing,
+.sim .contact {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+}
+.sim .listing + .listing,
+.sim .contact + .contact {
+  margin: 0;
+}
+.sim .listing:last-child,
+.sim .contact:last-child {
+  padding-bottom: 0;
+}
+.sim .describe {
+  flex: 1;
+}
+.sim .describe p {
+  margin: 2px 0 0;
+}
+.sim .describe strong {
+  font-weight: 600;
+}
+.sim .secondary {
+  min-height: 35px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.sim .commands {
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 15px 0 6px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 16px 0;
+  border-block: 1px solid var(--line);
+  padding: 15px 0;
+  gap: 12px;
+}
+.metrics span {
+  display: block;
+  color: var(--sub);
+  font-size: 13px;
+}
+.metrics strong {
+  font: 500 24px var(--serif);
+}
+.sim .amount {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sim .amount label {
+  margin-bottom: 0;
+}
+.sim .amount input {
+  max-width: 200px;
+}
+.sim .flow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+  margin: 17px 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.sim progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--peach);
+}
+.sim .progress {
+  margin: 15px 0;
+}
+.sim .contact {
+  align-items: flex-start;
+  gap: 22px;
+}
+.contact .personArt {
+  margin: 6px 0 0 5px;
+}
+.sim .contact b {
+  color: var(--gold);
+  font-size: 13px;
+}
+.sim .contact .commands {
+  margin-top: 9px;
+}
+.sim .contact .secondary {
+  font-size: 13px;
+  padding: 7px 11px;
+}
+.sim .journal ol {
+  margin-top: 18px;
+}
+.toast {
+  position: fixed;
+  z-index: 10;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #362b25;
+  border: 1px solid #98684f;
+  box-shadow: 0 6px 24px #1118;
+  color: #f6efe5;
+  font-size: 14px;
+  border-radius: 12px;
+  padding: 14px 24px;
+  max-width: min(650px, 92vw);
+  pointer-events: none;
+}
+@media (min-width: 1001px) and (min-height: 850px) {
+  .sim aside {
+    position: sticky;
+    top: 16px;
+  }
+}
+@media (max-height: 800px) {
+  .sim main.entry {
+    max-width: 950px;
+    margin: 15px auto;
+  }
+  .opening .panorama {
+    aspect-ratio: 6.6;
+  }
+  .startGrid {
+    padding: 20px 28px;
+    gap: 26px;
+  }
+  .startGrid h3 {
+    margin-bottom: 9px;
+  }
+  .startGrid h1 {
+    font-size: 32px;
+  }
+  .startGrid h4,
+  .startGrid label {
+    margin-top: 12px;
+  }
+  .offers {
+    margin-bottom: 17px;
+  }
+  .offers .pick {
+    padding: 7px 12px;
+  }
+  .sim main.wrap {
+    margin-top: 18px;
+  }
+  .sim .bio {
+    padding: 18px;
+  }
+  .sim .details {
+    margin-top: 16px;
+    gap: 10px;
+  }
+  .sim .reading {
+    padding: 18px 24px 22px;
+  }
+}
+@media (max-width: 1150px) {
+  .sim nav button svg {
+    display: none;
+  }
+  .sim nav {
+    gap: 10px;
+  }
+  .sim main.wrap {
+    grid-template-columns: 263px minmax(0, 1fr);
+    gap: 18px;
+  }
+  .sim .brand {
+    font-size: 24px;
+  }
+  .sim .details .line span svg {
+    display: none;
+  }
+  .startGrid {
+    padding: 22px;
+    gap: 20px;
+  }
+  .startGrid > div + div {
+    padding-left: 20px;
+  }
+  .sim .brand svg {
+    width: 32px;
+  }
+}
+@media (max-width: 960px) {
+  .sim header .wrap {
+    height: auto;
+    flex-wrap: wrap;
+    padding-top: 8px;
+  }
+  .sim nav {
+    order: 3;
+    width: 100%;
+    height: 48px;
+    overflow: auto;
+    justify-content: space-between;
+  }
+  .sim main.wrap {
+    grid-template-columns: 1fr;
+  }
+  .sim .bio {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .sim .week,
+  .sim .turn,
+  .sim .details {
+    display: grid;
+    padding-top: 0;
+    margin-top: 0;
+    border: 0;
+  }
+  .sim .turn .line {
+    display: none;
+  }
+  .sim .turn {
+    gap: 3px;
+  }
+  .sim aside {
+    gap: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .startGrid,
+  .sim .events,
+  .sim .flow {
+    grid-template-columns: 1fr;
+  }
+  .startGrid > div + div {
+    border: 0;
+    padding: 0;
+  }
+  .sim .segments {
+    flex-wrap: wrap;
+  }
+  .sim .sheet,
+  .sim .reading {
+    padding: 16px;
+  }
+  .sim .details {
+    display: none;
+  }
+  .sim .bio {
+    grid-template-columns: 1fr;
+  }
+  .sim .panorama {
+    min-height: 112px;
+    background-size: cover;
+  }
+  .sim .panorama.coast0 {
+    background-position: top center;
+    background-size: auto 309%;
+  }
+  .sim .panorama.coast1 {
+    background-position: center;
+    background-size: auto 310%;
+  }
+  .sim .panorama.coast2 {
+    background-position: bottom center;
+    background-size: auto 344%;
+  }
+  .sim .listing {
+    flex-wrap: wrap;
+  }
+  .sim .activity small {
+    font-size: 12px;
+  }
+}

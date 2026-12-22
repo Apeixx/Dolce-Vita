@@ -1,3 +1,4 @@
+@import './life/layout.css';
 @font-face {
   font-family: Stix;
   src: url(../../node_modules/@fontsource-variable/stix-two-text/files/stix-two-text-latin-wght-normal.woff2);
